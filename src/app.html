@@ -4,6 +4,23 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Runs before first paint so the saved theme never flashes.
+			(function () {
+				try {
+					var mode = localStorage.getItem('theme-mode');
+					if (mode !== 'light' && mode !== 'dark') {
+						mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+					}
+					var style = localStorage.getItem('theme-style') === 'comic' ? 'comic' : 'modern';
+					document.documentElement.dataset.mode = mode;
+					document.documentElement.dataset.style = style;
+				} catch (e) {
+					document.documentElement.dataset.mode = 'light';
+					document.documentElement.dataset.style = 'modern';
+				}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
