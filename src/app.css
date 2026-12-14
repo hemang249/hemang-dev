@@ -138,7 +138,7 @@
 	--fg: #fff8e7;
 	--fg-muted: #c9c3dd;
 	--fg-on-primary: #14121f;
-	--line: #fff8e7;
+	--line: rgb(255 248 231 / 0.5);
 	--ring: #4cc9f0;
 	--primary: #ff4d5a;
 	--primary-hover: #ff7a84;
@@ -147,6 +147,7 @@
 	--success: #4ade80;
 	--warning: #fbbf24;
 	--danger: #ff6b6b;
+	--sh-card: 6px 6px 0 rgb(255 248 231 / 0.25);
 	--page-pattern: radial-gradient(circle, rgb(255 248 231 / 0.08) 1px, transparent 1.5px);
 	--page-size: 14px 14px;
 }

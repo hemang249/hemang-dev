@@ -1,12 +1,51 @@
-/* Hero styles. Imported by Hero.svelte. Plain CSS is global, so classes are prefixed `hero-`. */
-
-/* Portrait: rounded frame in modern, tilted comic frame in comic. */
 .hero-photo {
+	--rest: 0deg;
 	border: var(--border-w) solid var(--line);
 	border-radius: var(--r-card);
 	box-shadow: var(--sh-card);
+	transform: rotate(calc(var(--rest) + var(--tilt, 0deg)));
+	transition: transform 0.3s ease-out;
 }
 
-[data-style='comic'] .hero-photo {
-	transform: rotate(-3deg);
+
+
+
+@property --hero-reveal {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 0%;
+}
+
+.hero {
+	--hero-edge: 18%;
+	mask-image: linear-gradient(
+		105deg,
+		#000 calc(var(--hero-reveal) - var(--hero-edge)),
+		transparent var(--hero-reveal)
+	);
+	-webkit-mask-image: linear-gradient(
+		105deg,
+		#000 calc(var(--hero-reveal) - var(--hero-edge)),
+		transparent var(--hero-reveal)
+	);
+	animation: hero-brush 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes hero-brush {
+	from {
+		--hero-reveal: 0%;
+		opacity: 0;
+	}
+	to {
+		--hero-reveal: 120%;
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero {
+		animation: none;
+		mask-image: none;
+		-webkit-mask-image: none;
+	}
 }
