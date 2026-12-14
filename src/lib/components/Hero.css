@@ -1,0 +1,12 @@
+/* Hero styles. Imported by Hero.svelte. Plain CSS is global, so classes are prefixed `hero-`. */
+
+/* Portrait: rounded frame in modern, tilted comic frame in comic. */
+.hero-photo {
+	border: var(--border-w) solid var(--line);
+	border-radius: var(--r-card);
+	box-shadow: var(--sh-card);
+}
+
+[data-style='comic'] .hero-photo {
+	transform: rotate(-3deg);
+}
