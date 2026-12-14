@@ -1,0 +1,22 @@
+/* Header styles. Imported by Header.svelte. Plain CSS is global, so classes are prefixed `header-`. */
+
+.header-nav-link {
+	font-family: var(--ff-body);
+	color: var(--fg-muted);
+	transition: color 0.15s;
+}
+
+.header-nav-link:hover,
+.header-nav-link[aria-current='location'] {
+	color: var(--primary);
+}
+
+.header-menu-btn {
+	padding: 0.35rem 0.7rem;
+	font-size: 1rem;
+	color: var(--fg);
+	background-color: var(--surface);
+	border: var(--border-w) solid var(--line);
+	border-radius: var(--r-ctl);
+	cursor: pointer;
+}
