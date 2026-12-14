@@ -44,8 +44,7 @@
 
 /* ---------- Token blocks: one per style x mode ---------- */
 
-/* Modern / Light (default when no attributes are set) */
-:root,
+/* Modern / Light */
 [data-style='modern'][data-mode='light'] {
 	color-scheme: light;
 	--bg: #fafaf9;
@@ -97,7 +96,8 @@
 	--danger: #f87171;
 }
 
-/* Comic / Light */
+/* Comic / Light (default when no attributes are set) */
+:root,
 [data-style='comic'][data-mode='light'] {
 	color-scheme: light;
 	--bg: #fff8e7;

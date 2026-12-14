@@ -12,12 +12,12 @@
 					if (mode !== 'light' && mode !== 'dark') {
 						mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 					}
-					var style = localStorage.getItem('theme-style') === 'comic' ? 'comic' : 'modern';
+					var style = localStorage.getItem('theme-style') === 'modern' ? 'modern' : 'comic';
 					document.documentElement.dataset.mode = mode;
 					document.documentElement.dataset.style = style;
 				} catch (e) {
 					document.documentElement.dataset.mode = 'light';
-					document.documentElement.dataset.style = 'modern';
+					document.documentElement.dataset.style = 'comic';
 				}
 			})();
 		</script>

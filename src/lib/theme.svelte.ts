@@ -14,9 +14,9 @@ function readMode(): Mode {
 }
 
 function readStyle(): Style {
-	if (typeof localStorage === 'undefined') return 'modern';
+	if (typeof localStorage === 'undefined') return 'comic';
 	const saved = localStorage.getItem(STYLE_KEY);
-	return saved === 'comic' ? 'comic' : 'modern';
+	return saved === 'modern' ? 'modern' : 'comic';
 }
 
 function apply(mode: Mode, style: Style) {
@@ -27,7 +27,7 @@ function apply(mode: Mode, style: Style) {
 
 class Theme {
 	mode = $state<Mode>('light');
-	style = $state<Style>('modern');
+	style = $state<Style>('comic');
 
 	/** Call once in the browser, on mount. The no-flash script in app.html has already set the attributes. */
 	init() {
