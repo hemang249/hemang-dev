@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Fonts (self-hosted) */
+@import '@fontsource-variable/inter';
+@import '@fontsource/bangers/400.css';
+@import '@fontsource/comic-neue/400.css';
+@import '@fontsource/comic-neue/700.css';
+
+/* Variants: `dark:` and `comic:` respond to the attributes set on <html> */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+@custom-variant comic (&:where([data-style='comic'], [data-style='comic'] *));
+
+/*
+ * Utility mapping. Tailwind classes (bg-surface, text-fg, rounded-card...)
+ * point at runtime vars, so they change when the theme changes.
+ * Runtime var names use a short prefix (--r-, --sh-, --ff-) to avoid a cycle.
+ */
+@theme inline {
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-surface-2: var(--surface-2);
+	--color-fg: var(--fg);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-on-primary: var(--fg-on-primary);
+	--color-line: var(--line);
+	--color-ring: var(--ring);
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-secondary: var(--secondary);
+	--color-accent: var(--accent);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-danger: var(--danger);
+
+	--radius-card: var(--r-card);
+	--radius-ctl: var(--r-ctl);
+	--shadow-card: var(--sh-card);
+
+	--font-display: var(--ff-display);
+	--font-body: var(--ff-body);
+}
+
+/* ---------- Token blocks: one per style x mode ---------- */
+
+/* Modern / Light */
+[data-style='modern'][data-mode='light'] {
+	color-scheme: light;
+	--bg: #fafaf9;
+	--surface: #ffffff;
+	--surface-2: #f4f4f5;
+	--fg: #18181b;
+	--fg-muted: #71717a;
+	--fg-on-primary: #ffffff;
+	--line: #e4e4e7;
+	--ring: #4f46e5;
+	--primary: #4f46e5;
+	--primary-hover: #4338ca;
+	--secondary: #0d9488;
+	--accent: #f59e0b;
+	--success: #16a34a;
+	--warning: #d97706;
+	--danger: #dc2626;
+
+	--r-card: 12px;
+	--r-ctl: 8px;
+	--border-w: 1px;
+	--sh-card: 0 1px 3px rgb(0 0 0 / 0.08);
+
+	--ff-display: 'Inter Variable', system-ui, sans-serif;
+	--ff-body: 'Inter Variable', system-ui, sans-serif;
+	--heading-weight: 600;
+	--heading-transform: none;
+	--page-pattern: none;
+	--page-size: auto;
+}
+
+/* Modern / Dark */
+[data-style='modern'][data-mode='dark'] {
+	color-scheme: dark;
+	--bg: #0b0b0f;
+	--surface: #14141a;
+	--surface-2: #1c1c24;
+	--fg: #f4f4f5;
+	--fg-muted: #a1a1aa;
+	--fg-on-primary: #0b0b0f;
+	--line: #27272a;
+	--ring: #818cf8;
+	--primary: #818cf8;
+	--primary-hover: #a5b4fc;
+	--secondary: #2dd4bf;
+	--accent: #fbbf24;
+	--success: #4ade80;
+	--warning: #fbbf24;
+	--danger: #f87171;
+}
+
+/* Comic / Light (default when no attributes are set) */
+:root,
+[data-style='comic'][data-mode='light'] {
+	color-scheme: light;
+	--bg: #fff8e7;
+	--surface: #ffffff;
+	--surface-2: #ffefc2;
+	--fg: #111111;
+	--fg-muted: #3f3f46;
+	--fg-on-primary: #111111;
+	--line: #111111;
+	--ring: #1d4ed8;
+	--primary: #e63946;
+	--primary-hover: #c1121f;
+	--secondary: #ffd60a;
+	--accent: #1d4ed8;
+	--success: #15803d;
+	--warning: #b45309;
+	--danger: #b91c1c;
+
+	--r-card: 4px;
+	--r-ctl: 4px;
+	--border-w: 3px;
+	--sh-card: 6px 6px 0 var(--line);
+
+	--ff-display: 'Bangers', cursive;
+	--ff-body: 'Comic Neue', 'Inter Variable', sans-serif;
+	--heading-weight: 400;
+	--heading-transform: uppercase;
+	--page-pattern: radial-gradient(circle, rgb(17 17 17 / 0.12) 1px, transparent 1.5px);
+	--page-size: 14px 14px;
+}
+
+/* Comic / Dark */
+[data-style='comic'][data-mode='dark'] {
+	color-scheme: dark;
+	--bg: #14121f;
+	--surface: #1f1b33;
+	--surface-2: #2a2545;
+	--fg: #fff8e7;
+	--fg-muted: #c9c3dd;
+	--fg-on-primary: #14121f;
+	--line: #fff8e7;
+	--ring: #4cc9f0;
+	--primary: #ff4d5a;
+	--primary-hover: #ff7a84;
+	--secondary: #ffd60a;
+	--accent: #4cc9f0;
+	--success: #4ade80;
+	--warning: #fbbf24;
+	--danger: #ff6b6b;
+	--page-pattern: radial-gradient(circle, rgb(255 248 231 / 0.08) 1px, transparent 1.5px);
+	--page-size: 14px 14px;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+	body {
+		background-color: var(--bg);
+		background-image: var(--page-pattern);
+		background-size: var(--page-size);
+		color: var(--fg);
+		font-family: var(--ff-body);
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--ff-display);
+		font-weight: var(--heading-weight);
+		text-transform: var(--heading-transform);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+}
+
+/* ---------- Components (shared by all themes) ---------- */
+@layer components {
+	.card {
+		background-color: var(--surface);
+		border: var(--border-w) solid var(--line);
+		border-radius: var(--r-card);
+		box-shadow: var(--sh-card);
+		padding: 1.5rem;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1rem;
+		background-color: var(--primary);
+		color: var(--fg-on-primary);
+		border: var(--border-w) solid var(--line);
+		border-radius: var(--r-ctl);
+		box-shadow: var(--sh-card);
+		font-weight: 700;
+		text-transform: var(--heading-transform);
+		cursor: pointer;
+		transition: background-color 0.15s;
+	}
+
+	.btn:hover {
+		background-color: var(--primary-hover);
+	}
+
+	/* Comic-only extra: a tilted yellow label. Hidden styling in modern. */
+	.comic-burst {
+		display: inline-block;
+		background-color: var(--secondary);
+		color: #111111;
+		padding: 0.25rem 0.75rem;
+		border: var(--border-w) solid var(--line);
+		transform: rotate(-3deg);
+		font-family: var(--ff-display);
+		text-transform: uppercase;
+	}
+
+	[data-style='modern'] .comic-burst {
+		transform: none;
+		border-radius: var(--r-ctl);
+		font-family: var(--ff-body);
+		text-transform: none;
+		font-weight: 600;
+	}
+}
