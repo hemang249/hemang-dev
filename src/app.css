@@ -172,6 +172,17 @@
 		text-transform: var(--heading-transform);
 	}
 
+	/* Keeps in-page anchor targets clear of the sticky header (~4rem tall). */
+	html {
+		scroll-padding-top: 5rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
 	:focus-visible {
 		outline: 2px solid var(--ring);
 		outline-offset: 2px;
