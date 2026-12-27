@@ -1,0 +1,29 @@
+/* Skills styles. Imported by Skills.svelte. Plain CSS is global, so classes are prefixed `skills-`. */
+
+/* Separate panel: extra space above, and a tinted background so it reads as its own section. */
+.skills {
+	margin-top: 4rem;
+	padding: 2rem;
+	background-color: var(--surface-2);
+	border: var(--border-w) solid var(--line);
+	border-radius: var(--r-card);
+}
+
+.skills-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.skills-item {
+	padding: 0.4rem 0.9rem;
+	font-size: 0.95rem;
+	color: var(--fg);
+	background-color: var(--surface);
+	border: var(--border-w) solid var(--line);
+	border-radius: var(--r-ctl);
+	box-shadow: var(--sh-card);
+}

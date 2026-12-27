@@ -4,7 +4,7 @@
 	import './Hero.css';
 
 	const contactHref = resolve(`/#contact` as '/');
-	const cvHref = resolve(`/cv.pdf` as '/');
+	const cvHref = 'https://drive.google.com/file/d/1U-bToynHl_Mhd9vIsRfiXLxZvMvUFZl6/view?usp=sharing';
 
 	const MAX_TILT = 4; // degrees either side of rest
 	let tilt = $state(0);
